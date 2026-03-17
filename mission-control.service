@@ -1,0 +1,21 @@
+# Systemd service file for Mission Control Dashboard
+# Install with: sudo cp mission-control.service /etc/systemd/system/
+# Enable: sudo systemctl enable mission-control
+# Start: sudo systemctl start mission-control
+
+[Unit]
+Description=Mission Control Dashboard - Legato Multi-Agent System
+After=network.target
+
+[Service]
+Type=simple
+User=legato
+WorkingDirectory=/home/legato/mission-control
+Environment="NODE_ENV=production"
+Environment="PORT=3001"
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
