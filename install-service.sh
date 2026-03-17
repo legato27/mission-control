@@ -21,6 +21,6 @@ sudo systemctl start mission-control
 sudo systemctl status mission-control --no-pager -l
 
 echo ""
-echo "✅ Mission Control is now running on http://spark-b21e:3001/"
+echo "✅ Mission Control is now running on http://$(hostname):3001/"
 echo "   To stop:  sudo systemctl stop mission-control"
 echo "   To view logs: sudo journalctl -u mission-control -f"
